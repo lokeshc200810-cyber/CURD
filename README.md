@@ -1,6 +1,6 @@
 # EX.No: 03 DEVELOP A DJANGO-BASED CRUD APPLICATION
 
-## Date:
+## Date:3/12/2026
 
 ## AIM
 
@@ -21,9 +21,25 @@ To develop a Django-based web application that performs CRUD (Create, Read, Upda
 
 ## PROGRAM
 
-new.html
+settings.py
 
 ```
+
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    'app',
+]
+```
+
+templates\new.html
+
+```
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -47,6 +63,41 @@ new.html
     </form>
   </body>
 </html>
+```
+
+views.py
+
+```
+
+from django.shortcuts import render
+
+def churn(request):
+    if request.method == 'POST':
+        start = int(request.POST.get('sc'))
+        lost = int(request.POST.get('lc'))
+        if start != 0:
+            churn_rate = (lost / start) * 100
+        else:
+            churn_rate = 0
+        print("Start Value:", start)
+        print("Lost Value:", lost)
+        print("Churn Rate:", churn_rate)
+        return render(request, 'new.html', {'sv': start, 'lv': lost, 'cr': churn_rate})
+    return render(request, 'new.html')
+```
+
+urls.py
+
+```
+
+from django.contrib import admin
+from django.urls import path
+from app import views
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', views.churn,),
+]
 ```
 
 ## OUTPUT
