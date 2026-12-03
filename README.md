@@ -1,5 +1,7 @@
 # EX.No: 03 DEVELOP A DJANGO-BASED CRUD APPLICATION
+
 ## Date:
+
 ## AIM
 
 To develop a Django-based web application that performs CRUD (Create, Read, Update, and Delete) operations on student records.
@@ -19,14 +21,40 @@ To develop a Django-based web application that performs CRUD (Create, Read, Upda
 
 ## PROGRAM
 
+new.html
 
+```
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculate churn rate</title>
+  </head>
+  <body>
+    <form method="POST">
+      {% csrf_token %}
+      <h1>Churn Rate Calculation</h1>
+      <label>Customer at Start:</label>
+      <input type="number" name="sc" /><br /><br />
+
+      <label>Customer lost:</label>
+      <input type="number" name="lc" /><br /><br />
+      <button>Calculate</button>
+      <h3>Start Value : {{ sv }}</h3>
+      <h3>Lost Value : {{ lv }}</h3>
+      <h3>Churn Rate : {{ cr }}</h3>
+    </form>
+  </body>
+</html>
+```
 
 ## OUTPUT
 
-
+![alt text](<Screenshot 2026-12-03 101945.png>)
+![alt text](<Screenshot 2026-12-03 102049.png>)
+![alt text](<Screenshot 2026-12-03 102102.png>)
 
 ## RESULT
 
 A Django-based CRUD web application was successfully developed to perform Create, Read, Update, and Delete operations on student records using SQLite as the backend database.
-
-
